@@ -1,7 +1,7 @@
 """Load test: N người chơi cùng lúc, mỗi người chơi lặp lại trọn một phiên. Chỉ dùng thư viện chuẩn.
 
 Chạy trong mạng compose để đi thẳng vào các replica (qua Nginx thì một IP bị giới hạn lượt gọi):
-    infra/scripts/compose.sh run --rm --no-deps -T api python - --base http://api:6161 < infra/scripts/loadtest.py
+    python infra/scripts/loadtest.py --base http://127.0.0.1:6161
 
 Trước khi chạy: đặt GROWSAFE_REGISTER_LIMIT=1000 (mọi tài khoản thử tạo từ một IP) và nên đặt MODEL_PROVIDER=fake
 để không tốn tiền model. Tài khoản thử có tên lt_*, xoá sau khi đo. Không chạy lên bản đang có người chơi.

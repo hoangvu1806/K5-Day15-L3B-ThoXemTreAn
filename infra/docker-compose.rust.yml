@@ -1,0 +1,7 @@
+# Apply after the base compose file and any PostgreSQL network override.
+services:
+  api:
+    build:
+      dockerfile: infra/Dockerfile.api-rust
+    environment:
+      GROWSAFE_TRUST_PROXY: "1"

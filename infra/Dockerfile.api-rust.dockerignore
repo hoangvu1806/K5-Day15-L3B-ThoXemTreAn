@@ -1,0 +1,14 @@
+**
+!backend/
+!backend/Cargo.toml
+!backend/Cargo.lock
+!backend/rust-toolchain.toml
+!backend/src/
+!backend/src/**
+!data/
+!data/scenarios.json
+!data/guidelines.json
+!data/tactics.json
+!data/topics.json
+!data/lines.json
+!data/voices.json

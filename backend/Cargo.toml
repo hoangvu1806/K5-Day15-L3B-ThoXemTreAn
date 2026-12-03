@@ -1,0 +1,38 @@
+[package]
+name = "growsafe"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+adk-rust = { version = "=3.0.0", default-features = false, features = ["agents", "sessions", "tools"] }
+adk-agent = "=3.0.0"
+adk-core = "=3.0.0"
+adk-runner = "=3.0.0"
+adk-session = "=3.0.0"
+adk-tool = "=3.0.0"
+litellm-rust = "=0.5.4"
+anyhow = "1"
+async-trait = "0.1"
+axum = "0.8"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+csv = "1"
+dotenvy = "0.15"
+futures = "0.3"
+redis = { version = "0.32", features = ["tokio-comp", "connection-manager"] }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+scrypt = "0.11"
+sha2 = "0.10"
+subtle = "2"
+getrandom = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "any", "sqlite", "postgres"] }
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

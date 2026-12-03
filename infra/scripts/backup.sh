@@ -33,7 +33,11 @@ if [ -n "$DATABASE_URL" ]; then
 else
   NAME="growsafe-${STAMP}.db"
   # sqlite3 .backup an toàn khi DB đang chạy (không dùng cp trên file đang ghi)
-  compose exec -T api python - "$NAME" <<'PY'
+  if [ "${GROWSAFE_BACKEND:-python}" = rust ]; then
+    compose exec -T api sqlite3 -batch -bail /var/lib/growsafe/growsafe.db ".backup /var/lib/growsafe/${NAME}"
+    [ "$(compose exec -T api sqlite3 -batch -bail "/var/lib/growsafe/${NAME}" 'PRAGMA integrity_check;')" = ok ]
+  else
+    compose exec -T api python - "$NAME" <<'PY'
 import sqlite3, sys, os
 dst_path = os.path.join("/var/lib/growsafe", sys.argv[1])
 src = sqlite3.connect("/var/lib/growsafe/growsafe.db")
@@ -42,6 +46,7 @@ src.backup(dst)
 dst.execute("PRAGMA integrity_check").fetchone()
 dst.close(); src.close()
 PY
+  fi
   compose cp "api:/var/lib/growsafe/${NAME}" "${BACKUP_DIR}/${NAME}"
   compose exec -T api rm -f "/var/lib/growsafe/${NAME}"
 fi

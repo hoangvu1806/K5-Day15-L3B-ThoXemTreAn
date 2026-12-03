@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1
+FROM rust:1.95-bookworm AS builder
+WORKDIR /build
+COPY backend/ backend/
+RUN cargo build --release --locked --manifest-path backend/Cargo.toml
+
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates ffmpeg sqlite3 \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 growsafe \
+    && install -d -o growsafe -g growsafe /var/lib/growsafe
+COPY --from=builder /build/backend/target/release/growsafe /usr/local/bin/growsafe
+WORKDIR /app
+COPY data/scenarios.json data/guidelines.json data/tactics.json data/topics.json data/lines.json data/voices.json ./data/
+ENV GROWSAFE_BIND=0.0.0.0 PORT=6161 GROWSAFE_DB=/var/lib/growsafe/growsafe.db GROWSAFE_TTS_CACHE=/var/lib/growsafe/tts
+USER growsafe
+EXPOSE 6161
+HEALTHCHECK --interval=20s --timeout=5s --start-period=20s --retries=3 CMD ["growsafe", "healthcheck"]
+ENTRYPOINT ["growsafe"]
+CMD ["serve"]

@@ -12,5 +12,10 @@ files=(-f "$INFRA_DIR/docker-compose.yml")
 if [ -n "$(sed -n 's/^PG_NETWORK=//p' "$ENV_FILE" | tail -n 1 | tr -d '\r')" ]; then
   files+=(-f "$INFRA_DIR/docker-compose.pg.yml")
 fi
+case "${GROWSAFE_BACKEND:-python}" in
+  rust) files+=(-f "$INFRA_DIR/docker-compose.rust.yml") ;;
+  python) ;;
+  *) printf '%s\n' 'GROWSAFE_BACKEND phải là rust hoặc python' >&2; exit 2 ;;
+esac
 
 exec docker compose --project-directory "$INFRA_DIR" --env-file "$ENV_FILE" "${files[@]}" "$@"

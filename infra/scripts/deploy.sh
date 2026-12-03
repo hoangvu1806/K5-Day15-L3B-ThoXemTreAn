@@ -40,7 +40,8 @@ up() {
 
 healthy() {
   for _ in $(seq 1 30); do
-    if compose exec -T api python -c "import urllib.request,json,sys; d=json.load(urllib.request.urlopen('http://127.0.0.1:6161/health', timeout=3)); sys.exit(0 if d.get('ok') else 1)" 2>/dev/null; then
+    if compose exec -T api growsafe healthcheck 2>/dev/null \
+      || compose exec -T api python -c "import urllib.request,json,sys; d=json.load(urllib.request.urlopen('http://127.0.0.1:6161/health', timeout=3)); sys.exit(0 if d.get('ok') else 1)" 2>/dev/null; then
       return 0
     fi
     sleep 3
